@@ -13,7 +13,7 @@
  *
  * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
  */
-package org.eclipse.mojarra.test.issueNNNN;
+package org.eclipse.mojarra.test.issue6199;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -25,9 +25,9 @@ import org.openqa.selenium.By;
  * Two sibling c:forEach nested in the same row of an enclosing c:forEach, both including the same file, generate
  * distinct ids for their rows instead of failing the id uniqueness check.
  *
- * @see <a href="https://github.com/eclipse-ee4j/mojarra/issues/NNNN">issue NNNN</a>
+ * @see <a href="https://github.com/eclipse-ee4j/mojarra/issues/6199">issue 6199</a>
  */
-class IssueNNNNIT extends BaseIT {
+class Issue6199IT extends BaseIT {
 
     @Test
     void testSiblingNestedIterationsIncludingSameFile() {

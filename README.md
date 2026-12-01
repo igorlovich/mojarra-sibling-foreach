@@ -25,7 +25,7 @@ Mojarra 4.1.22
 - `siblings-outermost.xhtml`: the same two loops, not nested in an outer `c:forEach` (passes).
 - `siblings-distinct.xhtml`: the same nesting, but each inner loop includes a different file (passes).
 
-`mojarra-test/issueNNNN` holds the same case as a module in Mojarra's own `test/` layout.
+`mojarra-test/issue6199` holds the same case as a module in Mojarra's own `test/` layout.
 
 ## Description
 
@@ -73,7 +73,7 @@ Tomcat 11.0.29, Weld 6.0.4, Java 25, `PROJECT_STAGE` Production (the default).
 | the same two loops, not nested in an outer `c:forEach` | 200 | 200 |
 | the same nesting, but each inner loop includes a different file | 200 | 200 |
 
-A test module in this repo's `test/issueNNNN` layout is attached.
+A test module in this repo's `test/issue6199` layout is attached.
 
 ## Analysis
 
