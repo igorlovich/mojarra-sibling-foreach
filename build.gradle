@@ -1,0 +1,21 @@
+plugins { id 'application' }
+
+repositories { mavenCentral() }
+
+// ./gradlew run -PfacesVersion=4.1.21   (passes)   vs   4.1.22 (fails)
+def facesVersion = findProperty('facesVersion') ?: '4.1.22'
+
+dependencies {
+    implementation "org.glassfish:jakarta.faces:${facesVersion}"
+    implementation 'org.apache.tomcat.embed:tomcat-embed-core:11.0.29'
+    implementation 'org.apache.tomcat.embed:tomcat-embed-el:11.0.29'
+    implementation 'org.apache.tomcat.embed:tomcat-embed-websocket:11.0.29'
+    implementation 'org.jboss.weld.servlet:weld-servlet-shaded:6.0.4.Final'
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = 17 }
+
+application {
+    mainClass = 'repro.Main'
+    applicationDefaultJvmArgs = ["-Dfaces.version=${facesVersion}"]
+}

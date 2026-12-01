@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:c="jakarta.tags.core" xmlns:h="jakarta.faces.html" xmlns:ui="jakarta.faces.facelets">
+<h:head><title>Two sibling inner c:forEach including the same file</title></h:head>
+<h:body>
+    <h:form id="form">
+        <c:forEach begin="1" end="2" var="o">
+            <c:forEach begin="1" end="2" var="a">
+                <ui:include src="/WEB-INF/includes/item.xhtml"><ui:param name="label" value="a#{o}.#{a}"/></ui:include>
+            </c:forEach>
+            <c:forEach begin="1" end="2" var="b">
+                <ui:include src="/WEB-INF/includes/item.xhtml"><ui:param name="label" value="b#{o}.#{b}"/></ui:include>
+            </c:forEach>
+        </c:forEach>
+    </h:form>
+</h:body>
+</html>
